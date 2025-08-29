@@ -1,0 +1,141 @@
+SATTVRIKSH WEBSITE
+
+
+
+
+import { motion } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Phone, Leaf, ShoppingBag, Star } from "lucide-react";
+
+export default function Home() {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-rose-50 to-green-50 flex flex-col">
+      {/* Hero Section */}
+      <section className="flex flex-col items-center justify-center text-center py-20 px-6 bg-gradient-to-r from-green-100 to-rose-100">
+        <motion.h1
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-5xl font-extrabold text-green-900 mb-4"
+        >
+          Sattvriksh
+        </motion.h1>
+        <p className="text-lg text-green-800 max-w-2xl">
+          A True Nature's Boon — Nurtured in the Wilds of Chhattisgarh.
+        </p>
+        <Button className="mt-6 bg-rose-600 hover:bg-rose-700 text-white rounded-2xl shadow-lg">
+          Explore Products
+        </Button>
+      </section>
+
+      {/* Features */}
+      <section className="py-16 px-6 grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        {[
+          { icon: Leaf, title: "Authentic ayurvedic formulations" },
+          { icon: ShoppingBag, title: "Handmade in Chhattisgarh" },
+          { icon: Star, title: "Natural ingredients, no parabens" },
+          { icon: Leaf, title: "Eco-friendly packaging" },
+        ].map((item, i) => (
+          <Card
+            key={i}
+            className="bg-white rounded-2xl shadow-md border border-green-100 hover:shadow-lg"
+          >
+            <CardContent className="flex flex-col items-center p-6">
+              <item.icon className="h-10 w-10 text-rose-600 mb-4" />
+              <h3 className="text-lg font-semibold text-green-900">{item.title}</h3>
+            </CardContent>
+          </Card>
+        ))}
+      </section>
+
+      {/* Pricing */}
+      <section className="py-20 px-6 bg-green-50">
+        <h2 className="text-3xl font-bold text-center text-green-900 mb-12">
+          Our Collections
+        </h2>
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {[
+            {
+              title: "Sample Pack",
+              price: "₹499",
+              points: ["Mini face oil", "Herbal soap sample", "Hand-poured candle"],
+            },
+            {
+              title: "Everyday Kit",
+              price: "₹1,499",
+              points: [
+                "Full-size face oil",
+                "Body butter",
+                "Set of 2 candles",
+              ],
+            },
+            {
+              title: "Wholesale",
+              price: "Custom",
+              points: ["Bulk pricing", "Private-labeling", "Dedicated support"],
+            },
+          ].map((plan, i) => (
+            <Card
+              key={i}
+              className="rounded-2xl shadow-md border border-rose-100 hover:shadow-lg bg-white"
+            >
+              <CardContent className="p-6 text-center">
+                <h3 className="text-xl font-bold text-green-900 mb-2">
+                  {plan.title}
+                </h3>
+                <p className="text-rose-600 text-2xl font-semibold mb-4">
+                  {plan.price}
+                </p>
+                <ul className="space-y-2 text-green-800">
+                  {plan.points.map((p, j) => (
+                    <li key={j}>✓ {p}</li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-20 px-6 bg-gradient-to-r from-rose-50 to-green-50">
+        <h2 className="text-3xl font-bold text-center text-green-900 mb-12">
+          Loved by Our Customers
+        </h2>
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {[
+            { name: "Riya P.", text: "These herbal cosmetics are amazing!" },
+            { name: "Neeraj S.", text: "Authentic ayurvedic products, truly natural." },
+            { name: "Anjali M.", text: "Candles are so soothing and eco-friendly." },
+          ].map((t, i) => (
+            <Card key={i} className="rounded-2xl shadow-md border border-green-100 bg-white">
+              <CardContent className="p-6">
+                <p className="text-green-800 mb-4">“{t.text}”</p>
+                <p className="font-semibold text-rose-600">- {t.name}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-green-900 text-green-50 py-8 px-6 text-center relative">
+        <p>📍 Bilaspur, Chhattisgarh, India</p>
+        <p>📞 +91-82183-42338</p>
+        <p>✉️ hello@sattvriksh.com</p>
+        <p className="mt-2">© 2025 Sattvriksh. All rights reserved.</p>
+      </footer>
+
+      {/* WhatsApp Floating Button */}
+      <a
+        href="https://wa.me/918218342338"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 bg-green-600 hover:bg-green-700 text-white p-4 rounded-full shadow-lg"
+      >
+        <Phone className="h-6 w-6" />
+      </a>
+    </div>
+  );
+}
